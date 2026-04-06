@@ -18,11 +18,11 @@ pub struct TransactionHistoryItem {
     #[serde(rename = "outputs", skip_serializing_if = "Option::is_none")]
     pub outputs: Option<Vec<models::InOutput>>,
     /// The blockheight of transaction
-    #[serde(rename = "blockheight", skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "blockHeight", alias = "blockheight", skip_serializing_if = "Option::is_none")]
     pub blockheight: Option<f64>,
-    /// The timestamp of transaction, undefined if unconfirmed
-    #[serde(rename = "timestamp", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub timestamp: Option<Option<String>>,
+    /// The timestamp of transaction (unix epoch seconds), undefined if unconfirmed
+    #[serde(rename = "timestamp", skip_serializing_if = "Option::is_none")]
+    pub timestamp: Option<f64>,
     /// The hash of the transaction
     #[serde(rename = "hash", skip_serializing_if = "Option::is_none")]
     pub hash: Option<String>,

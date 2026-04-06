@@ -349,7 +349,7 @@ pub async fn encode_transaction(configuration: &configuration::Configuration, en
     }
 }
 
-pub async fn get_all_nft_token_balances(configuration: &configuration::Configuration, get_all_token_balances_request: models::GetAllTokenBalancesRequest) -> Result<std::collections::HashMap<String, f64>, Error<GetAllNftTokenBalancesError>> {
+pub async fn get_all_nft_token_balances(configuration: &configuration::Configuration, get_all_token_balances_request: models::GetAllTokenBalancesRequest) -> Result<std::collections::HashMap<String, String>, Error<GetAllNftTokenBalancesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_get_all_token_balances_request = get_all_token_balances_request;
 
@@ -389,7 +389,7 @@ pub async fn get_all_nft_token_balances(configuration: &configuration::Configura
     }
 }
 
-pub async fn get_all_token_balances(configuration: &configuration::Configuration, get_all_token_balances_request: models::GetAllTokenBalancesRequest) -> Result<std::collections::HashMap<String, f64>, Error<GetAllTokenBalancesError>> {
+pub async fn get_all_token_balances(configuration: &configuration::Configuration, get_all_token_balances_request: models::GetAllTokenBalancesRequest) -> Result<std::collections::HashMap<String, String>, Error<GetAllTokenBalancesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_get_all_token_balances_request = get_all_token_balances_request;
 
